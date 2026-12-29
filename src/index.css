@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #edf2fa;
+  --bg-elevated: #ffffff;
+  --fg: #0a1226;
+  --muted: #55607a;
+  --subtle: #8892a8;
+  --line: rgba(10, 18, 38, 0.1);
+  --accent: #275fbd;
+  --accent-soft: rgba(31, 107, 255, 0.1);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-edge: rgba(10, 18, 38, 0.07);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 40px -12px rgba(18, 38, 90, 0.18);
+  --orb-a: rgba(47, 123, 255, 0.22);
+  --orb-b: rgba(120, 170, 255, 0.28);
+}
+
+.dark {
+  --bg: #080f1d;
+  --bg-elevated: #0b1530;
+  --fg: #f4f6fb;
+  --muted: #9aa6c3;
+  --subtle: #67738f;
+  --line: rgba(255, 255, 255, 0.09);
+  --accent: #89b5ff;
+  --accent-soft: rgba(75, 147, 255, 0.14);
+  --glass: rgba(18, 30, 62, 0.5);
+  --glass-strong: rgba(14, 24, 52, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-edge: rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 20px 50px -18px rgba(0, 0, 0, 0.7);
+  --orb-a: rgba(47, 123, 255, 0.28);
+  --orb-b: rgba(60, 90, 220, 0.22);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-elevated: var(--bg-elevated);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Hide scrollbar flash while keeping scroll */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+/* ---------- Liquid Glass ---------- */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+.glass-strong {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Glossy monogram tile used by the primary profile mark. */
+.profile-icon {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #102f68;
+  background:
+    linear-gradient(145deg, rgba(221, 239, 255, 0.96) 0%, rgba(145, 193, 249, 0.98) 38%, rgba(47, 98, 182, 1) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.88),
+    inset -8px -10px 18px rgba(24, 67, 142, 0.22),
+    0 8px 18px rgba(34, 83, 163, 0.25);
+  transform: rotate(-3deg);
+}
+.profile-icon::before {
+  content: "";
+  position: absolute;
+  inset: -28% -18% 48%;
+  z-index: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  filter: blur(1px);
+  transform: rotate(-8deg);
+}
+.profile-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 42%, rgba(20, 58, 125, 0.15));
+}
+.profile-icon > span {
+  position: relative;
+  z-index: 1;
+  transform: rotate(3deg);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+/* Specular highlight that follows the pointer (set via --mx / --my) */
+.glass-glare::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 255, 255, 0.16),
+    transparent 55%
+  );
+}
+.light .glass-glare::after,
+:root:not(.dark) .glass-glare::after {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(31, 107, 255, 0.09),
+    transparent 55%
+  );
+}
+.glass-glare:hover::after {
+  opacity: 1;
+}
+
+/* Placeholder text: anything written as [like this] in portfolio data */
+.ph {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 6px;
+  padding: 0 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font-style: normal;
+}
+
+/* Gradient text — kept subtle */
+.text-shine {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #a9c8ff;
+  text-shadow: 0 8px 30px rgba(91, 137, 230, 0.22);
+}
+
+:root:not(.dark) .text-shine {
+  color: #2d72d6;
+  text-shadow: 0 8px 24px rgba(45, 114, 214, 0.18);
+}
+
+/* Ambient background */
+.grain {
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 20%, #000 20%, transparent 70%);
+}
+
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.12); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-7vw, -3vh, 0) scale(0.95); }
+}
+.orb-a { animation: drift-a 26s ease-in-out infinite; }
+.orb-b { animation: drift-b 32s ease-in-out infinite; }
+
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.6; }
+  80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+.ping-soft { animation: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-a, .orb-b, .ping-soft, .float-y { animation: none; }
+}
+
+/* ---------- Theme switch: circular reveal via View Transitions ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* Fallback colour fade when View Transitions are unavailable */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease,
+    fill 0.5s ease, stroke 0.5s ease !important;
+}

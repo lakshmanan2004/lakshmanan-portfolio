@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Lakshmanan G - Software Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Lakshmanan G, a software developer building full-stack, mobile, and AI-powered applications." />
+    <meta name="author" content="Lakshmanan G" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#080F1D" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lakshmanan G - Portfolio" />
+    <meta property="og:title" content="Lakshmanan G - Software Developer" />
+    <meta property="og:description" content="Experience, featured projects, skills, and ways to get in touch." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lakshmanan G - Software Developer" />
+    <meta name="twitter:description" content="Experience, featured projects, skills, and ways to get in touch." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Lakshmanan G","jobTitle":"Software Developer"}
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = saved || (prefersLight ? "light" : "dark");
+          var root = document.documentElement;
+          root.classList.toggle("dark", theme === "dark");
+          root.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#080F1D" : "#EDF2FA");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>This portfolio requires JavaScript to run.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
