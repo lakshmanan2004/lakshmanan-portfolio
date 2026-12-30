@@ -11,10 +11,12 @@ function getCookies(request) {
 }
 
 async function redis(command) {
-  const response = await fetch(process.env.UPSTASH_REDIS_REST_URL, {
+  const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  const response = await fetch(redisUrl, {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.UPSTASH_REDIS_REST_TOKEN}`,
+      Authorization: `Bearer ${redisToken}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(command),
@@ -32,7 +34,11 @@ export default async function handler(request, response) {
     return response.status(200).json({ count: null, tracked: false });
   }
 
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
+  const hasRedisCredentials =
+    (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) ||
+    (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN);
+
+  if (!hasRedisCredentials) {
     return response.status(503).json({ error: "Visitor counter is not configured" });
   }
 
