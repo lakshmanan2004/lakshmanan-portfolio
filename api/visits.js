@@ -1,4 +1,5 @@
 const VISITOR_TTL_SECONDS = 60 * 60 * 24 * 365;
+const COUNTER_PREFIX = "portfolio:v2";
 
 function getCookies(request) {
   return Object.fromEntries(
@@ -58,14 +59,14 @@ export default async function handler(request, response) {
 
     let tracked = false;
     if (!ownerMode) {
-      const firstVisit = await redis(["SET", `portfolio:visitor:${visitorId}`, "1", "NX", "EX", String(VISITOR_TTL_SECONDS)]);
+      const firstVisit = await redis(["SET", `${COUNTER_PREFIX}:visitor:${visitorId}`, "1", "NX", "EX", String(VISITOR_TTL_SECONDS)]);
       if (firstVisit === "OK") {
-        await redis(["INCR", "portfolio:unique-visitors"]);
+        await redis(["INCR", `${COUNTER_PREFIX}:unique-visitors`]);
         tracked = true;
       }
     }
 
-    const count = await redis(["GET", "portfolio:unique-visitors"]);
+    const count = await redis(["GET", `${COUNTER_PREFIX}:unique-visitors`]);
     if (headers.length) response.setHeader("Set-Cookie", headers);
     return response.status(200).json({ count: Number(count || 0), tracked });
   } catch {
