@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const productionHostnames = new Set(["lakshmanang2026-portfolio.vercel.app"]);
+const productionHostnames = new Set(["lakshmanan2026-portfolio.vercel.app"]);
 
 export function useVisitorCount() {
   const [count, setCount] = useState(0);
