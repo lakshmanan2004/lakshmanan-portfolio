@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const productionHostnames = new Set(["lakshmanang2026-portfolio.vercel.app"]);
 
 export function useVisitorCount() {
-  const [count, setCount] = useState<number | null>(null);
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
     if (!productionHostnames.has(window.location.hostname)) return;
@@ -14,7 +14,8 @@ export function useVisitorCount() {
     fetch(endpoint, { credentials: "include" })
       .then((response) => (response.ok ? response.json() : null))
       .then((data) => {
-        if (typeof data?.count === "number") setCount(data.count);
+        const nextCount = Number(data?.count);
+        if (Number.isFinite(nextCount)) setCount(nextCount);
       })
       .catch(() => undefined);
   }, []);

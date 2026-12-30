@@ -132,12 +132,10 @@ export function Hero() {
             <li className="flex items-center gap-1.5 pl-2 text-sm text-muted">
               <MapPin className="h-4 w-4" aria-hidden /> <Txt>{profile.location}</Txt>
             </li>
-            {visitorCount !== null && (
-              <li className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted">
-                <Eye className="h-3.5 w-3.5 text-accent" aria-hidden />
-                {visitorCount.toLocaleString()} visitors
-              </li>
-            )}
+            <li className="glass inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-muted">
+              <Eye className="h-3.5 w-3.5 text-accent" aria-hidden />
+              {visitorCount.toLocaleString()} visitors
+            </li>
           </motion.ul>
         </motion.div>
 
