@@ -51,6 +51,10 @@ export function useVisitorStats() {
         });
         setError(false);
         if (track) submitted.current = true;
+        if (ownerToken) {
+          endpoint.search = "";
+          window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+        }
       } catch {
         if (!cancelled) setError(true);
       }
