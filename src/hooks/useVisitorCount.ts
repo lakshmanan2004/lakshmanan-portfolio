@@ -9,12 +9,14 @@ export function useVisitorCount() {
     if (!productionHostnames.has(window.location.hostname)) return;
 
     const ownerMode = new URLSearchParams(window.location.search).get("owner") === "1";
-    const endpoint = ownerMode ? "/api/visits?owner=1" : "/api/visits";
+    const endpoint = ownerMode
+      ? `${window.location.origin}/api/visits?owner=1`
+      : `${window.location.origin}/api/visits`;
     let cancelled = false;
 
     const loadCount = async () => {
       try {
-        const response = await fetch(endpoint, {
+        const response = await fetch(`${endpoint}${endpoint.includes("?") ? "&" : "?"}_=${Date.now()}`, {
           credentials: "include",
           cache: "no-store",
         });
