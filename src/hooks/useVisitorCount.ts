@@ -10,14 +10,29 @@ export function useVisitorCount() {
 
     const ownerMode = new URLSearchParams(window.location.search).get("owner") === "1";
     const endpoint = ownerMode ? "/api/visits?owner=1" : "/api/visits";
+    let cancelled = false;
 
-    fetch(endpoint, { credentials: "include" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
+    const loadCount = async () => {
+      try {
+        const response = await fetch(endpoint, {
+          credentials: "include",
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+        const data = await response.json();
         const nextCount = Number(data?.count);
-        if (Number.isFinite(nextCount)) setCount(nextCount);
-      })
-      .catch(() => undefined);
+        if (!cancelled && Number.isFinite(nextCount)) setCount(nextCount);
+      } catch {
+        // Retry on the next interval if the serverless function is cold or unavailable.
+      }
+    };
+
+    loadCount();
+    const retryTimer = window.setInterval(loadCount, 5000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(retryTimer);
+    };
   }, []);
 
   return count;
